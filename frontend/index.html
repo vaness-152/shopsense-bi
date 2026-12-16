@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopSense BI</title>
+<meta name="claude:search" content="ShopSense BI is an e-commerce business intelligence dashboard. Explore revenue, customer segments, products, regions, delivery and reviews using built-in sample data or your own Olist CSV files. Navy sidebar, blue accent.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--side:#fff;--sidetext:#46526b;--bg:#fff;--card:#fff;--ink:#172033;--mute:#5d6880;--line:#dde2ec;--blue:#2459d3;--navy:#101c3b;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--side:#080d1a;--sidetext:#b9c4e0;--bg:#070b14;--card:#141d33;--ink:#e7ebf5;--mute:#9aa6c0;--line:#27324d;--blue:#6f9bff;--navy:#080d1a;--warn:#3a2f12}}
+:root[data-theme=dark]{color-scheme:dark;--side:#080d1a;--sidetext:#b9c4e0;--bg:#070b14;--card:#141d33;--ink:#e7ebf5;--mute:#9aa6c0;--line:#27324d;--blue:#6f9bff;--navy:#080d1a;--warn:#3a2f12}
+:root[data-theme=light]{color-scheme:light;--side:#fff;--sidetext:#46526b;--bg:#fff;--card:#fff;--ink:#172033;--mute:#5d6880;--line:#dde2ec;--blue:#2459d3;--navy:#101c3b;--warn:#fff4d6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;display:flex;min-height:100vh;min-height:100dvh}
+nav{width:var(--navw,210px);flex:none;background:var(--side);border-right:1px solid var(--line);padding:20px 12px}
+nav b{display:block;color:var(--ink);font-size:18px;padding:0 10px 18px}
+nav a{display:block;color:var(--sidetext);text-decoration:none;padding:9px 10px;border-radius:6px}
+nav a[aria-current]{background:#2459d3;color:#fff}
+main{flex:1;min-width:0;padding:24px;max-width:1200px}
+h1{margin:0;font-size:24px;font-weight:600}h2{font-size:15px;margin:0 0 12px}p{margin:4px 0;color:var(--mute)}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0}
+.kpis div{padding:16px 18px}.kpis strong{display:block;font-size:23px;font-weight:600}.kpis span{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:0 16px}
+.bar{display:grid;grid-template-columns:minmax(80px,35%) 1fr auto;gap:10px;align-items:center;margin:7px 0}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar i{display:block;height:10px;background:var(--blue);border-radius:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th button{border:0;padding:0;font-weight:600}
+.note{background:var(--warn);padding:8px 12px;border-radius:6px;margin:12px 0}
+svg{width:100%;height:auto}svg text{fill:var(--mute);font-size:11px}
+#toast{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;display:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100dvh}nav a{margin:2px 0}nav a:hover{background:#6f9bff22}nav a[aria-current]:hover{background:#2459d3}nav a span{display:inline-block;width:20px}
+main{margin:0 auto}header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;color:var(--mute)}header b{color:var(--ink)}
+.card{box-shadow:0 1px 3px #101c3b14}.kpis div+div{border-left:1px solid var(--line)}.kpis small{display:block;color:var(--mute)}.up{color:#137a46!important}.down{color:#c0362c!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .up{color:#5fd39a!important}:root:not([data-theme=light]) .down{color:#ff8a80!important}}:root[data-theme=dark] .up{color:#5fd39a!important}:root[data-theme=dark] .down{color:#ff8a80!important}
+tbody tr:hover,tr:hover{background:#2459d30d}button:hover{border-color:var(--blue)}li{margin:6px 0}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}dt{font-weight:600;margin-top:10px}dd{margin:2px 0;color:var(--mute)}ol{padding-left:20px}
+#grip{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:6;touch-action:none}#grip:hover,#grip:focus-visible,#grip.on{background:#2459d366;outline:0}
+@media(max-width:1024px){#grip{display:none}}
+body.navoff nav{display:none}nav b a{display:inline;padding:0;color:var(--ink);font-size:inherit;font-weight:600}nav b a:hover{background:none}nav b em{font-style:normal}#menu{margin-right:6px;padding:2px 10px}
+@media(min-width:721px) and (max-width:1024px){nav{width:64px;padding:16px 8px}nav b em{display:none}nav b{text-align:center;padding:0 0 12px}nav a{font-size:0;text-align:center;padding:10px 0}nav a span{font-size:18px;width:auto}main{padding:20px}}
+@media(min-width:1500px){main{max-width:1440px}}
+@media(max-width:720px){body{display:block}nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:auto;width:auto;border-right:0;border-bottom:1px solid var(--line)}h1{font-size:20px}.filters label,.filters select,.filters input{flex:1 1 140px;width:100%}.filters button{flex:1 1 100%}.kpis{grid-template-columns:repeat(2,1fr)}.kpis div+div{border-left:0}.kpis strong{font-size:20px}.card{padding:14px}input,select,button{min-height:40px;font-size:16px}.bar{grid-template-columns:minmax(70px,30%) 1fr auto}#toast{left:16px;right:16px}header{font-size:12px}nav{display:flex;overflow-x:auto;padding:8px;gap:4px}nav b{padding:6px 8px;white-space:nowrap;flex:none}nav b em{display:none}nav a{white-space:nowrap}main{padding:14px}}
+</style></head><body>
+<nav aria-label="Main"></nav>
+<main><header><span><button id="menu" aria-label="Show or hide the sidebar" aria-expanded="true">☰</button> <b id="ws"></b></span><span><span id="stamp"></span> <button id="mode" aria-label="Switch between light and dark mode"></button></span></header><h1 id="title"></h1><p id="desc"></p><div id="source" class="note"></div>
+<div class="filters" id="filters"><label>Period <select id="preset"><option value="0">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option><option value="" hidden>Custom</option></select></label><label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label><label>State <select id="state"></select></label><button id="reset">Reset filters</button></div>
+<div id="view" aria-live="polite"></div></main><div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>'R$ '+Math.round(n).toLocaleString('en-US'),num=n=>n.toLocaleString('en-US'),pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'n/a';
+const PAGES={overview:['Overview','Revenue, orders and where they come from.'],customers:['Customers','Who buys, who returns, and who has gone quiet.'],products:['Products','How each category performs.'],geography:['Geography','Sales and customers by state.'],delivery:['Delivery & satisfaction','Delivery speed, lateness and review scores.'],data:['Data management','Load CSV files and check their quality.'],settings:['Settings','Set your workspace name and appearance.'],guide:['User guide','How to use ShopSense BI and what each term means.'],about:['About','What ShopSense BI is, how it is made and who made it.']};
+const ICONS={overview:'◧',customers:'◎',products:'▦',geography:'⌖',delivery:'➤',data:'⇪',settings:'⚙',guide:'?',about:'i'};
+let prefs={name:'My workspace',theme:''},updated=new Date();
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('shopsense')||'{}'))}catch(e){}
+const root=document.documentElement;
+const TH={light:{'--bg':'#ffffff','--card':'#fff','--ink':'#172033','--mute':'#5d6880','--line':'#dde2ec','--blue':'#2459d3','--side':'#fff','--sidetext':'#46526b','--navy':'#101c3b','--warn':'#fff4d6','color-scheme':'light'},dark:{'--bg':'#070b14','--card':'#141d33','--ink':'#e7ebf5','--mute':'#9aa6c0','--line':'#27324d','--blue':'#6f9bff','--side':'#080d1a','--sidetext':'#b9c4e0','--navy':'#080d1a','--warn':'#3a2f12','color-scheme':'dark'}};
+const dq=matchMedia('(prefers-color-scheme: dark)');
+function eff(){return prefs.theme||(dq.matches?'dark':'light')}
+function applyPrefs(){for(const k in TH.light)root.style.removeProperty(k);
+ if(prefs.theme){for(const[k,v]of Object.entries(TH[prefs.theme]))root.style.setProperty(k,v);root.dataset.theme=prefs.theme}
+ const m=document.getElementById('mode');if(m){m.textContent=eff()==='dark'?'☀ Light':'☾ Dark'}}
+dq.addEventListener('change',applyPrefs);
+const SPEC={orders:['order_id','customer_id','order_status','order_purchase_timestamp','order_delivered_customer_date','order_estimated_delivery_date'],items:['order_id','order_item_id','product_id','price'],customers:['customer_id','customer_unique_id','customer_state'],products:['product_id','product_category_name'],payments:['order_id','payment_sequential','payment_type','payment_value'],reviews:['review_id','order_id','review_score'],translation:['product_category_name','product_category_name_english']};
+const KEYS={orders:['order_id'],items:['order_id','order_item_id'],customers:['customer_id'],products:['product_id'],payments:['order_id','payment_sequential'],reviews:['review_id','order_id'],translation:['product_category_name']};
+let raw,orders=[],isDemo=true,history=[],sort=['rev',-1],query='';
+
+function demo(){
+ let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(r()*r()*a.length)];
+ const d={orders:[],items:[],customers:[],products:[],payments:[],reviews:[],translation:[]};
+ const cats=['bed_bath_table','health_beauty','sports_leisure','furniture','computers','housewares','watches','toys'];
+ for(let i=0;i<80;i++)d.products.push({product_id:'p'+i,product_category_name:cats[i%8]});
+ const day=t=>new Date(t).toISOString().slice(0,10);
+ for(let i=0;i<3000;i++){
+  const id='o'+i,t=Date.UTC(2017,0,1)+Math.floor(Math.sqrt(r())*590)*864e5,late=r()<.09,price=+(20+r()*r()*400).toFixed(2);
+  d.customers.push({customer_id:'c'+i,customer_unique_id:'u'+Math.floor(r()*r()*4000+r()*2000),customer_state:pick(['SP','RJ','MG','RS','PR','SC','BA','DF','GO','PE'])});
+  d.orders.push({order_id:id,customer_id:'c'+i,order_status:r()<.02?'canceled':'delivered',order_purchase_timestamp:day(t),order_delivered_customer_date:day(t+(late?22+r()*15:4+r()*12)*864e5),order_estimated_delivery_date:day(t+20*864e5)});
+  d.items.push({order_id:id,order_item_id:'1',product_id:pick(d.products).product_id,price});
+  d.payments.push({order_id:id,payment_sequential:'1',payment_type:pick(['credit_card','boleto','voucher','debit_card']),payment_value:price});
+  d.reviews.push({review_id:'r'+i,order_id:id,review_score:String(late?1+Math.floor(r()*4):5-Math.floor(r()*r()*4))});
+ }
+ return d;
+}
+function build(){
+ const cust=new Map(raw.customers.map(c=>[c.customer_id,c])),tr=new Map(raw.translation.map(t=>[t.product_category_name,t.product_category_name_english]));
+ const prod=new Map(raw.products.map(p=>[p.product_id,tr.get(p.product_category_name)||p.product_category_name||'unknown']));
+ const map=new Map();
+ for(const o of raw.orders){const c=cust.get(o.customer_id)||{};
+  map.set(o.order_id,{ok:!['canceled','unavailable'].includes(o.order_status),date:(o.order_purchase_timestamp||'').slice(0,10),done:(o.order_delivered_customer_date||'').slice(0,10),due:(o.order_estimated_delivery_date||'').slice(0,10),status:o.order_status,who:c.customer_unique_id||o.customer_id,state:c.customer_state||'??',items:[],pay:[],scores:[],rev:0});}
+ for(const i of raw.items){const o=map.get(i.order_id),p=Number(i.price);if(o&&p>=0){o.items.push([prod.get(i.product_id)||'unknown',p,i.product_id]);o.rev+=p}}
+ for(const p of raw.payments)map.get(p.order_id)?.pay.push([p.payment_type,Number(p.payment_value)||0]);
+ for(const v of raw.reviews)if(v.review_score>=1&&v.review_score<=5)map.get(v.order_id)?.scores.push(Number(v.review_score));
+ orders=[...map.values()].filter(o=>o.date);
+ const dates=orders.map(o=>o.date).sort();
+ for(const id of ['from','to']){$(id).min=dates[0];$(id).max=dates.at(-1)}
+ $('from').value=dates[0]||'';$('to').value=dates.at(-1)||'';
+ $('state').innerHTML='<option value="">All states</option>'+[...new Set(orders.map(o=>o.state))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+}
+function group(list,key,val){const m=new Map();for(const x of list)m.set(key(x),(m.get(key(x))||0)+val(x));return[...m].sort((a,b)=>b[1]-a[1])}
+const card=(t,h)=>`<section class="card"><h2>${t}</h2>${h}</section>`;
+function bars(rows,fmt=money){const max=Math.max(...rows.map(r=>r[1]),1);return rows.map(([k,v])=>`<div class="bar"><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${100*v/max}%"></i></div><b>${fmt(v)}</b></div>`).join('')}
+const kpis=a=>`<div class="card kpis">${a.map(([l,v,tip,d])=>`<div title="${tip||''}"><span>${l}</span><strong>${v}</strong>${d||''}</div>`).join('')}</div>`;
+const change=(now,old)=>old?`<small class="${now>=old?'up':'down'}">${now>=old?'▲':'▼'} ${Math.abs(100*(now/old-1)).toFixed(1)}% vs previous period</small>`:'<small>No earlier period to compare</small>';
+function line(rows){
+ const max=Math.max(...rows.map(r=>r[1]),1),x=i=>60+i*(720/Math.max(rows.length-1,1)),y=v=>200-v/max*180;
+ return `<svg viewBox="0 0 800 225" role="img" aria-label="Monthly revenue">${[0,.5,1].map(f=>`<line x1="60" x2="780" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--line)"/><text x="0" y="${y(max*f)+4}">${Math.round(max*f/1000)}k</text>`).join('')}<polygon fill="var(--blue)" opacity=".1" points="60,200 ${rows.map((r,i)=>x(i)+','+y(r[1])).join(' ')} ${x(rows.length-1)},200"/><polyline fill="none" stroke="var(--blue)" stroke-width="2.5" points="${rows.map((r,i)=>x(i)+','+y(r[1]))}"/>${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[1])}" r="4" fill="var(--blue)"><title>${r[0]}: ${money(r[1])}</title></circle>${i%Math.ceil(rows.length/8)?'':`<text x="${x(i)-18}" y="220">${r[0]}</text>`}`).join('')}</svg>`;
+}
+function render(){
+ const page=PAGES[location.hash.slice(1)]?location.hash.slice(1):'overview';
+ document.querySelector('nav').innerHTML='<b><a href="#overview" aria-label="ShopSense BI home"><span aria-hidden="true">◆</span> <em>ShopSense BI</em></a></b>'+Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" ${k===page?'aria-current="page"':''}><span aria-hidden="true">${ICONS[k]}</span> ${v[0]}</a>`).join('')+'<div id="grip" role="separator" aria-orientation="vertical" aria-label="Resize sidebar (drag, or use left and right arrow keys)" tabindex="0"></div>';
+ [$('title').textContent,$('desc').textContent]=PAGES[page];
+ $('source').textContent=isDemo?'Sample data: synthetic and generated for demonstration. These are not Olist results. Load your files under Data management.':'Showing your uploaded files. Revenue is item price without freight, not profit.';
+ $('filters').style.display=['data','settings','guide','about'].includes(page)?'none':'';
+ $('ws').textContent=prefs.name;$('stamp').textContent=(isDemo?'Sample data':'Your data')+', loaded '+updated.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+ if(page==='about')return aboutPage();
+ if(page==='guide')return guidePage();
+ if(page==='settings')return settingsPage();
+ if(page==='data')return dataPage();
+ const all=orders.filter(o=>o.date>=$('from').value&&o.date<=$('to').value&&(!$('state').value||o.state===$('state').value));
+ const list=all.filter(o=>o.ok&&o.items.length);
+ if(!list.length){$('view').innerHTML=card('No orders match','<p>Widen the date range or choose another state.</p>');return}
+ const rev=list.reduce((s,o)=>s+o.rev,0),items=list.flatMap(o=>o.items);
+ const people=new Map();for(const o of list){const p=people.get(o.who)||{n:0,m:0,last:''};p.n++;p.m+=o.rev;if(o.date>p.last)p.last=o.date;people.set(o.who,p)}
+ const repeat=[...people.values()].filter(p=>p.n>1).length;
+ const byState=group(list,o=>o.state,o=>o.rev),cats=group(items,i=>i[0],i=>i[1]);
+ let h='';
+ if(page==='overview'){
+  const months=group(list,o=>o.date.slice(0,7),o=>o.rev).sort((a,b)=>a[0].localeCompare(b[0]));
+  const from=Date.parse($('from').value),span=Date.parse($('to').value)-from+864e5,iso=t=>new Date(t).toISOString().slice(0,10);
+  const prev=from-span>=Date.parse($('from').min)?orders.filter(o=>o.ok&&o.items.length&&o.date>=iso(from-span)&&o.date<$('from').value&&(!$('state').value||o.state===$('state').value)):[];
+  const before=prev.reduce((s,o)=>s+o.rev,0);
+  h=kpis([['Revenue',money(rev),'Item prices, excluding freight',change(rev,before)],['Orders',num(list.length),'Excludes canceled and unavailable',change(list.length,prev.length)],['Customers',num(people.size),'Distinct customer_unique_id'],['Average order value',money(rev/list.length),'',change(rev/list.length,prev.length?before/prev.length:0)],['Repeat purchase rate',pct(repeat,people.size),'Customers with 2+ orders in this filter']])
+  +card('Summary of this selection',`<ul><li><b>${esc(cats[0][0])}</b> is the largest category, with ${pct(cats[0][1],rev)} of revenue.</li><li><b>${esc(byState[0][0])}</b> is the largest state, with ${pct(byState[0][1],rev)} of revenue.</li><li>${pct(repeat,people.size)} of customers ordered more than once.</li></ul>`)
+  +card('Monthly revenue',line(months)+'<p>The first and last months may be incomplete.</p>')
+  +`<div class="two">${card('Top categories by revenue',bars(cats.slice(0,8)))}${card('Payment value by method',bars(group(list.flatMap(o=>o.pay),p=>p[0],p=>p[1])))}</div>`+card('Top states by revenue',bars(byState.slice(0,8)));
+ }else if(page==='customers'){
+  const end=Date.parse($('to').value),spend=[...people.values()].map(p=>p.m).sort((a,b)=>a-b),high=spend[Math.floor(spend.length*.8)];
+  const seg=p=>{const age=(end-Date.parse(p.last))/864e5;return p.n>1?(age<=180?'Loyal':'At risk: repeat'):p.m>=high?(age<=180?'High value':'At risk: high value'):age<=90?'Recent':'One-time, inactive'};
+  h=kpis([['Customers',num(people.size)],['Repeat customers',num(repeat)],['Orders per customer',(list.length/people.size).toFixed(2)],['Average spend',money(rev/people.size),'Observed spend, not a lifetime value forecast']])
+  +`<div class="two">${card('Segments (customers)',bars(group([...people.values()],seg,()=>1),num)+`<p>Loyal: 2+ orders, last within 180 days. High value: top 20% spend. Recent: within 90 days. Recency counts back from the “To” date.</p>`)}${card('Purchase frequency',bars(group([...people.values()],p=>p.n+(p.n>1?' orders':' order'),()=>1),num))}</div>`
+  +card('Highest-spending customers',bars([...people].sort((a,b)=>b[1].m-a[1].m).slice(0,10).map(([k,p])=>[k.slice(0,12),p.m])));
+ }else if(page==='products'){
+  h=card('Best-selling products (units)',bars(group(items,i=>i[2].slice(0,12)+' · '+i[0],()=>1).slice(0,8),num))
+  +card('Category performance',`<input id="q" aria-label="Search categories" placeholder="Search categories" value="${esc(query)}"><div class="scroll" id="table"></div>`);
+ }else if(page==='geography'){
+  const custs=new Map(group([...new Map(list.map(o=>[o.who,o.state])).values()],s=>s,()=>1)),counts=new Map(group(list,o=>o.state,()=>1));
+  h=card('Revenue by state',bars(byState))+card('State comparison',`<div class="scroll"><table><tr><th>State</th><th>Orders</th><th>Customers</th><th>Average order value</th></tr>${byState.map(([s,v])=>`<tr><td>${esc(s)}</td><td>${num(counts.get(s))}</td><td>${num(custs.get(s)||0)}</td><td>${money(v/counts.get(s))}</td></tr>`).join('')}</table></div>`);
+ }else{
+  const d=all.filter(o=>o.status==='delivered'&&o.done&&o.due),late=d.filter(o=>o.done>o.due);
+  const avg=a=>{const s=a.filter(o=>o.scores.length).map(o=>o.scores.reduce((x,y)=>x+y)/o.scores.length);return s.length?(s.reduce((x,y)=>x+y,0)/s.length).toFixed(2):'n/a'};
+  const tot=new Map(group(d,o=>o.state,()=>1));
+  h=kpis([['Average delivery days',d.length?(d.reduce((s,o)=>s+(Date.parse(o.done)-Date.parse(o.date))/864e5,0)/d.length).toFixed(1):'n/a'],['Late deliveries',pct(late.length,d.length),'Delivered after the estimated date'],['Score, on time',avg(d.filter(o=>o.done<=o.due))],['Score, late',avg(late)]])
+  +'<p class="note">A difference in scores shows an association. It does not prove that delays cause low ratings.</p>'
+  +`<div class="two">${card('Review scores',bars(group(all.flatMap(o=>o.scores),s=>s+' stars',()=>1).sort().reverse(),num))}${card('Late share by state',bars(group(late,o=>o.state,()=>1).map(([s,n])=>[s,100*n/tot.get(s)]).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>v.toFixed(1)+'%'))}</div>`;
+ }
+ $('view').innerHTML=h;
+ if(page==='products'){
+  const t=new Map();for(const [c,p] of items){const x=t.get(c)||{name:c,units:0,rev:0};x.units++;x.rev+=p;t.set(c,x)}
+  const draw=()=>{const rows=[...t.values()].filter(x=>x.name.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>(a[sort[0]]>b[sort[0]]?1:-1)*sort[1]);
+   $('table').innerHTML=rows.length?`<table><tr>${[['name','Category'],['units','Units'],['rev','Revenue']].map(([k,l])=>`<th><button data-k="${k}">${l}</button></th>`).join('')}<th>Share</th></tr>${rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${num(x.units)}</td><td>${money(x.rev)}</td><td>${pct(x.rev,rev)}</td></tr>`).join('')}</table>`:'<p>No category matches that search.</p>';
+   $('table').querySelectorAll('button').forEach(b=>b.onclick=()=>{sort=[b.dataset.k,sort[0]===b.dataset.k?-sort[1]:-1];draw()})};
+  $('q').oninput=e=>{query=e.target.value;draw()};draw();
+ }
+}
+function dataPage(){
+ $('view').innerHTML=card('Load Olist CSV files','<p>Select orders, order_items, customers and products together. Payments, reviews and category translation are optional. Files are read in your browser and are not uploaded.</p><input type="file" id="files" accept=".csv" multiple aria-label="CSV files"> <button id="sample">Restore sample data</button>')
+ +card('Import history',history.length?`<div class="scroll"><table><tr><th>File</th><th>Status</th><th>Rows</th><th>Duplicate keys</th><th>Missing required values</th></tr>${history.map(h=>`<tr>${h.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>No files imported yet.</p>');
+ $('files').onchange=load;$('sample').onclick=e=>{if(!isDemo&&e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Click again to replace your data';return}raw=demo();isDemo=true;updated=new Date();build();render();toast('Sample data restored')};
+}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',5000)}
+async function load(e){
+ const next={payments:[],reviews:[],translation:[]};
+ for(const f of e.target.files){
+  toast('Processing '+f.name);
+  if(f.size>100e6){history.unshift([f.name,'FAILED: over 100 MB','','','']);continue}
+  const res=await new Promise(done=>Papa.parse(f,{header:true,skipEmptyLines:true,transformHeader:h=>h.replace(/^\uFEFF/,'').trim(),complete:done,error:()=>done(null)}));
+  const type=res&&Object.keys(SPEC).find(k=>SPEC[k].every(c=>res.meta.fields.includes(c)));
+  if(!type){history.unshift([f.name,'FAILED: columns not recognised','','','']);continue}
+  const rows=res.data,dup=rows.length-new Set(rows.map(r=>KEYS[type].map(k=>r[k]).join('|'))).size;
+  const miss=rows.reduce((n,r)=>n+SPEC[type].filter(c=>!c.includes('delivered')&&!r[c]).length,0);
+  next[type]=rows;history.unshift([f.name,'COMPLETED',num(rows.length),num(dup),num(miss)]);
+ }
+ const need=['orders','items','customers','products'].filter(k=>!next[k]?.length);
+ if(need.length){toast('Dashboard unchanged. Also select: '+need.join(', '))}
+ else{for(const k in next){const seen=new Map(next[k].map(r=>[KEYS[k].map(c=>r[c]).join('|'),r]));next[k]=[...seen.values()]}raw=next;isDemo=false;updated=new Date();build();toast('Dashboard now shows your data')}
+ render();
+}
+function aboutPage(){
+ $('view').innerHTML=card('What is ShopSense BI?','<p>An e-commerce business intelligence dashboard. It turns order, customer, product, payment and review data into revenue trends, customer segments, regional comparisons and delivery insights. It is a portfolio project built to show data analytics and full-stack skills.</p><p>Data: the Brazilian E-Commerce Public Dataset by Olist, from Kaggle (kaggle.com/datasets/olistbr/brazilian-ecommerce). Check the dataset licence before reusing it. Olist is not affiliated with this project.</p>')
+ +`<div class="two">${card('How this version is made','<ul><li>One HTML file with JavaScript. No server and no database.</li><li>PapaParse reads your CSV files in the browser, so nothing is uploaded.</li><li>Charts are drawn by hand as SVG. The layout adapts to phones, tablets and desktops, and follows light or dark mode.</li><li>Metrics are calculated from the files you load. The built-in sample data is synthetic.</li><li>Designed and built with Claude, an AI assistant from Anthropic.</li></ul>')}${card('Where it is going','<ul><li>Backend foundation in place: FastAPI, with a PostgreSQL star schema designed around order items, payments and reviews.</li><li>Next: a Python ETL pipeline, login, then a Next.js and TypeScript frontend with Recharts.</li><li>Planned extras: Alembic migrations, tests, Docker and deployment.</li></ul>')}</div>`
+ +card('Data rules','<ul><li>Revenue is item price without freight, and is not profit.</li><li>Customers are counted by customer_unique_id.</li><li>Each fact table has one clear grain (item, payment or review) to avoid double counting.</li><li>Delivery delays and review scores are compared as an association, not a cause.</li></ul>')
+ +card('Version','<p><b>0.1 prototype</b>, December 2026. Expect changes.</p>')
+ +card('About the maker',prefs.author||prefs.bio?`<p><b>${esc(prefs.author||'')}</b></p><p>${esc(prefs.bio||'')}</p>`:'<p>Add your name and a short bio in Settings and they will appear here.</p>');
+}
+function guidePage(){
+ $('view').innerHTML=card('Getting started','<ol><li>Open <b>Data management</b> and select your orders, order_items, customers and products CSV files together. Payments, reviews and category translation are optional.</li><li>Wait for the toast message. The import history shows each file as COMPLETED or FAILED.</li><li>Pick a <b>Period</b> or exact dates, and a state if you want one region.</li><li>Browse the pages in the sidebar. Hover over a card title or chart point for more detail.</li><li>On Products, type to search and click a column heading to sort.</li><li>Use <b>Settings</b> to rename the workspace or switch light and dark mode.</li></ol><p>Your files are read in your browser and are not uploaded. Imported data is lost when you reload the page. Until you import, the page shows synthetic sample data.</p>')
+ +card('Terms','<dl><dt>Revenue</dt><dd>Total item prices. Excludes shipping (freight). It is not profit.</dd><dt>Orders</dt><dd>Number of orders, not counting canceled or unavailable ones.</dd><dt>Average order value</dt><dd>Revenue divided by orders.</dd><dt>Customers</dt><dd>Distinct people, identified by customer_unique_id.</dd><dt>Repeat purchase rate</dt><dd>Share of customers with two or more orders in the selected period.</dd><dt>Previous period</dt><dd>The equal-length period just before your selection.</dd><dt>Loyal</dt><dd>Two or more orders, the latest within 180 days.</dd><dt>High value</dt><dd>Top 20% by spend, with an order in the last 180 days.</dd><dt>Recent</dt><dd>One order, within the last 90 days.</dd><dt>At risk</dt><dd>A repeat or high-value customer with no order for over 180 days.</dd><dt>Late delivery</dt><dd>Delivered after the estimated date.</dd><dt>Review score</dt><dd>Customer rating from 1 to 5, averaged per order first.</dd><dt>Association</dt><dd>Two things moving together. It does not prove one causes the other.</dd></dl>')
+}
+function settingsPage(){
+ $('view').innerHTML=card('Workspace',`<p><label>Name <input id="name" maxlength="40" value="${esc(prefs.name)}"></label></p><p><label>Your name <input id="author" maxlength="60" value="${esc(prefs.author||'')}"></label></p><p><label>About you<br><textarea id="bio" maxlength="400" rows="3" style="width:100%">${esc(prefs.bio||'')}</textarea></label></p><p><label>Appearance <select id="theme"><option value="">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></p><button id="save">Save changes</button><p>Saved in this browser only.</p>`);
+ $('theme').value=prefs.theme;
+ $('theme').onchange=e=>{prefs.theme=e.target.value;applyPrefs();try{localStorage.setItem('shopsense',JSON.stringify(prefs))}catch(x){}};
+ $('save').onclick=()=>{prefs={name:$('name').value.trim()||'My workspace',theme:$('theme').value,navw:prefs.navw,author:$('author').value.trim(),bio:$('bio').value.trim()};applyPrefs();let ok=true;try{localStorage.setItem('shopsense',JSON.stringify(prefs))}catch(e){ok=false}render();toast(ok?'Changes saved':'Applied, but this browser could not save them')};
+}
+$('state').onchange=render;
+for(const id of ['from','to'])$(id).onchange=()=>{$('preset').value='';render()};
+$('preset').onchange=e=>{const days=+e.target.value,to=$('from').max;$('to').value=to;$('from').value=days?new Date(Math.max(Date.parse(to)-(days-1)*864e5,Date.parse($('from').min))).toISOString().slice(0,10):$('from').min;render()};
+$('reset').onclick=()=>{build();$('preset').value='0';render()};
+const setW=w=>{prefs.navw=Math.min(420,Math.max(160,Math.round(w)));root.style.setProperty('--navw',prefs.navw+'px')},saveW=()=>{try{localStorage.setItem('shopsense',JSON.stringify(prefs))}catch(x){}};
+document.addEventListener('pointerdown',e=>{const g=e.target;if(g.id!=='grip')return;e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add('on');const mv=ev=>setW(ev.clientX),up=()=>{g.classList.remove('on');g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);saveW()};g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
+document.addEventListener('dblclick',e=>{if(e.target.id==='grip'){delete prefs.navw;root.style.removeProperty('--navw');saveW()}});
+document.addEventListener('keydown',e=>{if(e.target.id!=='grip'||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();setW(document.querySelector('nav').offsetWidth+(e.key==='ArrowRight'?16:-16));saveW()});
+$('mode').onclick=()=>{prefs.theme=eff()==='dark'?'light':'dark';applyPrefs();saveW();const t=$('theme');if(t)t.value=prefs.theme};
+$('menu').onclick=()=>{const off=document.body.classList.toggle('navoff');$('menu').setAttribute('aria-expanded',!off)};
+addEventListener('hashchange',render);
+applyPrefs();if(prefs.navw)root.style.setProperty('--navw',prefs.navw+'px');raw=demo();build();render();
+</script></body></html>
